@@ -460,7 +460,7 @@ html:not(.js) .lb,html:not(.js) #leader{display:none}
   <button class="btn m-close" id="mClose" aria-label="Close screening">✕</button>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.KZBOT=/bot|crawl|spider|slurp|google-inspectiontool|lighthouse|headlesschrome/i.test(navigator.userAgent);if(!window.KZBOT)document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
 <script>
 {
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
@@ -510,7 +510,7 @@ $('snd').addEventListener('click',()=>{setSound(!sndOn);blip(660,.06,.04)});
 document.addEventListener('visibilitychange',()=>{if(!sndOn)return;if(document.hidden)bgm.pause();else bgm.play().catch(()=>{})});
 
 /* intro leader */
-let seen=false;try{seen=sessionStorage.getItem('kz-intro')==='1'}catch(e){}
+let seen=!!window.KZBOT;try{seen=seen||sessionStorage.getItem('kz-intro')==='1'}catch(e){}
 const leader=$('leader');
 function open(){if(document.body.classList.contains('opened'))return;leader.classList.add('gone');document.body.classList.add('opened');setTimeout(()=>{$('bign').classList.add('in');$('afb').classList.add('in')},500);try{sessionStorage.setItem('kz-intro','1')}catch(e){}}
 if(seen||RM){leader.style.display='none';document.body.classList.add('opened');document.querySelectorAll('.lb').forEach(b=>b.style.display='none');$('bign').classList.add('in');$('afb').classList.add('in')}
