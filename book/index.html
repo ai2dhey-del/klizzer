@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Klizzer</title>
+<meta name="description" content="Book Klizzer for music videos, VFX, colour grading, editing or gear rental. Send your brief on WhatsApp or email.">
+<meta property="og:title" content="Book a shoot · Klizzer">
+<meta name="claude:search" content="A booking page for a music video director, editor, VFX artist and camera gear rental service. Clients pick a service, fill in a short brief and watch a film clapperboard fill in live, then send the request by WhatsApp or email. Dark cinema look with blood-red accents, like a production call sheet or booking form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Inter:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a premiere-night production office: confident, quick, no paperwork feel.
+   IDEA: the booking form is a call sheet, and the preview is a film clapperboard that fills in as you type.
+   PICTURE: a big slate with striped clapper arm, live fields, and a clap when the request is sent.
+   COLOUR and TYPE: black #070606, warm white #f6eee6, blood red #ff1f2d; Unbounded 900, Inter, VT323, Instrument Serif italic.
+   LAYOUT: letterboxed header, then form left and sticky slate right; stacks to slate-on-top on phones. */
+:root{color-scheme:dark;--bg:#070606;--bg2:#100d0d;--ink:#f6eee6;--mute:#a19a93;--r:#ff1f2d;--line:#2b2525;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,transform .2s}
+.btn:hover{border-color:var(--r)}
+.btn.red{background:var(--r);border-color:var(--r);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#05210f}
+.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;padding:22px max(5vw,16px) clamp(40px,6vw,72px);background:radial-gradient(50% 80% at 85% 0,rgba(255,31,45,.28),transparent 70%),radial-gradient(40% 60% at 0 100%,rgba(255,120,40,.12),transparent 70%),#000;border-bottom:1px solid var(--line)}
+.top::before,.top::after{content:"";position:absolute;left:0;right:0;height:10px;background:#000;z-index:2}
+.top::before{top:0}.top::after{bottom:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{font:900 19px Unbounded,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--r);box-shadow:0 0 14px var(--r);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.rec{font:400 20px VT323,monospace;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+.rec b{color:var(--r);font-weight:400}
+.hero{max-width:1240px;margin:clamp(28px,5vw,60px) auto 0}
+.hero .s{font:italic clamp(26px,3vw,38px) "Instrument Serif",serif;color:var(--r)}
+.hero h1{margin:4px 0 14px;font:900 clamp(44px,8vw,104px)/.92 Unbounded,sans-serif;letter-spacing:-.05em}
+.hero p{margin:0;max-width:56ch;color:#cfc7c0;font-size:18px}
+.hero .ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
+.hero .ways span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header class="top">
+  <div class="bar"><a class="logo" href="../"><i></i>KLIZZER</a><div class="rec"><span><b>●</b> BOOKINGS OPEN</span><span id="clock">00:00:00:00</span></div></div>
+  <div class="hero">
+    <div class="s">a film by Klizzer</div>
+    <h1>Book a shoot.</h1>
+    <p>Music videos, VFX, colour grading, editing and gear rental. Fill in the call sheet, watch your slate come together, then send it straight to my WhatsApp or email.</p>
+    <div class="ways"><span>WhatsApp 0706 512 9086</span><span>ai2dhey@gmail.com</span><span>Usually replies the same day</span></div>
+  </div>
+</header>
+
+<style>
+.main{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 70px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+legend{padding:0;margin-bottom:12px;font:400 22px VT323,monospace;color:var(--r)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.svc label{position:relative;cursor:pointer}
+.svc input{position:absolute;opacity:0;pointer-events:none}
+.svc span{display:flex;flex-direction:column;gap:4px;min-height:92px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:border-color .2s,background .2s,transform .2s}
+.svc b{font:800 14px/1.2 Unbounded,sans-serif}
+.svc small{color:var(--mute);font-size:13px;line-height:1.35}
+.svc input:checked+span{border-color:var(--r);background:linear-gradient(160deg,rgba(255,31,45,.22),rgba(255,31,45,.05))}
+.svc input:focus-visible+span{outline:2px solid var(--r);outline-offset:2px}
+.svc label:hover span{transform:translateY(-2px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:grid;gap:6px}
+.f label{font-size:14px;color:#d9d1ca}
+.f label em{font-style:normal;color:var(--r)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=url],input[type=number],select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif;transition:border-color .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,select,textarea:focus{border-color:#5a4444}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--r)}
+input[type=date]{color-scheme:dark}
+.gear{display:none;gap:10px}
+.gear.on{display:grid}
+.gear .chips{display:flex;flex-wrap:wrap;gap:8px}
+.gear .chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px;background:var(--bg2)}
+.gear .chips input{accent-color:var(--r);width:18px;height:18px}
+.hint{font-size:13px;color:var(--mute)}
+.err{color:#ff6b74;font-size:14px;min-height:20px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+@media(max-width:560px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="main">
+<form id="form" novalidate>
+  <fieldset>
+    <legend>01 · WHAT ARE WE MAKING?</legend>
+    <div class="svc" id="svc">
+      <label><input type="radio" name="svc" value="Music video" checked><span><b>Music video</b><small>Concept, shoot, edit, grade</small></span></label>
+      <label><input type="radio" name="svc" value="VFX & 3D"><span><b>VFX &amp; 3D</b><small>Blender creatures, set extensions</small></span></label>
+      <label><input type="radio" name="svc" value="Colour grading"><span><b>Colour grading</b><small>DaVinci Resolve looks</small></span></label>
+      <label><input type="radio" name="svc" value="Editing / trailer"><span><b>Editing / trailer</b><small>Cuts, mixtape trailers, reels</small></span></label>
+      <label><input type="radio" name="svc" value="Gear rental"><span><b>Gear rental</b><small>FX3, gimbal, lights, mics, lenses</small></span></label>
+      <label><input type="radio" name="svc" value="Something else"><span><b>Something else</b><small>Content, ads, explainers</small></span></label>
+    </div>
+    <div class="gear" id="gear">
+      <div class="chips">
+        <label><input type="checkbox" name="gear" value="Sony FX3 + gimbal"> Sony FX3 + gimbal</label>
+        <label><input type="checkbox" name="gear" value="Tripods"> Tripods</label>
+        <label><input type="checkbox" name="gear" value="Lights"> Lights</label>
+        <label><input type="checkbox" name="gear" value="Microphones"> Microphones</label>
+        <label><input type="checkbox" name="gear" value="Lenses"> Lenses</label>
+      </div>
+      <div class="f" style="max-width:220px"><label for="days">Rental days</label><input type="number" id="days" name="days" min="1" max="60" inputmode="numeric" placeholder="1"></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>02 · THE PRODUCTION</legend>
+    <div class="row">
+      <div class="f"><label for="title">Song or project title</label><input type="text" id="title" name="title" placeholder="e.g. Me Gan Gan" autocomplete="off"></div>
+      <div class="f"><label for="artist">Artist or brand</label><input type="text" id="artist" name="artist" placeholder="Who’s on screen?"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="date">Shoot date <em>*</em></label><input type="date" id="date" name="date"></div>
+      <div class="f"><label for="loc">Location</label><input type="text" id="loc" name="loc" placeholder="City or venue"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="budget">Budget</label><input type="text" id="budget" name="budget" placeholder="e.g. ₦500,000"></div>
+      <div class="f"><label for="ref">Reference link</label><input type="url" id="ref" name="ref" placeholder="Song, mood board or video you love"></div>
+    </div>
+    <div class="f"><label for="idea">The idea</label><textarea id="idea" name="idea" placeholder="Tell me the vibe, the story, the shots you’re imagining…"></textarea></div>
+  </fieldset>
+  <fieldset>
+    <legend>03 · WHO’S BOOKING?</legend>
+    <div class="f"><label for="name">Your name <em>*</em></label><input type="text" id="name" name="name" autocomplete="name"></div>
+    <div class="row">
+      <div class="f"><label for="phone">Phone / WhatsApp <em>*</em></label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="0801 234 5678"></div>
+      <div class="f"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+    </div>
+    <p class="hint">Fields marked * are needed so I can confirm your date. Your draft is kept on this device until you send it.</p>
+  </fieldset>
+</form>
+
+<style>
+.side{position:sticky;top:20px;display:grid;gap:16px}
+.slate{position:relative;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 40px 80px rgba(0,0,0,.6);transform-origin:20px 80px}
+.arm{height:64px;position:relative;transform-origin:14px 100%;transition:transform .14s ease-in;background:repeating-linear-gradient(-60deg,#f6eee6 0 34px,#111 34px 68px);border-bottom:4px solid #000}
+.arm.b{background:repeating-linear-gradient(60deg,#f6eee6 0 34px,#111 34px 68px)}
+.arm.up{transform:rotate(-16deg)}
+.pin{position:absolute;left:8px;top:22px;width:14px;height:14px;border-radius:50%;background:#888;border:3px solid #000;z-index:2}
+.board{padding:18px 20px 20px;background:linear-gradient(180deg,#141111,#0b0909);border-top:1px solid #000}
+.board .prod{font:400 16px VT323,monospace;color:var(--mute)}
+.board .tt{font:900 clamp(26px,3vw,38px)/1 Unbounded,sans-serif;letter-spacing:-.03em;margin:4px 0 14px;overflow-wrap:anywhere;min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #3a3131;border-radius:8px;overflow:hidden}
+.grid div{padding:8px 10px;border-right:1px solid #3a3131;border-bottom:1px solid #3a3131}
+.grid div:nth-child(3n){border-right:0}
+.grid div.w2{grid-column:span 2}.grid div.w3{grid-column:1/-1;border-right:0}
+.grid div:nth-last-child(-n+1){border-bottom:0}
+.grid small{display:block;font:400 15px VT323,monospace;color:var(--r)}
+.grid span{display:block;font:500 15px/1.3 Inter,sans-serif;color:#f6eee6;min-height:1.3em;overflow-wrap:anywhere}
+.grid span:empty::before{content:"—";color:#55504c}
+.stamp{position:absolute;right:18px;bottom:66px;transform:rotate(-12deg) scale(1.6);font:900 22px Unbounded,sans-serif;color:var(--r);border:4px solid var(--r);border-radius:10px;padding:6px 12px;opacity:0;transition:opacity .25s,transform .35s var(--ease);pointer-events:none}
+.stamp.on{opacity:.92;transform:rotate(-12deg) scale(1)}
+.send{display:grid;gap:10px}
+.send .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mail{font-size:14px;color:var(--mute);text-align:center}
+.mail b{color:var(--ink);font-weight:500}
+.done{display:none;padding:16px;border:1px solid rgba(37,211,102,.5);border-radius:14px;background:rgba(37,211,102,.08);font-size:15px}
+.done.on{display:block}
+.back{font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:420px){.send .row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<aside class="side" aria-label="Your booking slate">
+  <div class="slate" id="slate">
+    <div class="arm" id="arm"><span class="pin"></span></div>
+    <div class="arm b" style="height:40px"></div>
+    <div class="board">
+      <div class="prod">PRODUCTION</div>
+      <div class="tt" id="sTitle">Untitled</div>
+      <div class="grid">
+        <div><small>DIRECTOR</small><span>Klizzer</span></div>
+        <div><small>SERVICE</small><span id="sSvc"></span></div>
+        <div><small>SHOOT DATE</small><span id="sDate"></span></div>
+        <div class="w2"><small>ARTIST / BRAND</small><span id="sArtist"></span></div>
+        <div><small>LOCATION</small><span id="sLoc"></span></div>
+        <div class="w2"><small>CLIENT</small><span id="sName"></span></div>
+        <div><small>BUDGET</small><span id="sBudget"></span></div>
+        <div class="w3" id="sGearW" hidden><small>GEAR</small><span id="sGear"></span></div>
+        <div class="w3"><small>THE IDEA</small><span id="sIdea"></span></div>
+      </div>
+    </div>
+    <div class="stamp" id="stamp">SENT ✓</div>
+  </div>
+  <div class="send">
+    <div class="err" id="err" role="alert"></div>
+    <a class="btn wa" id="goWa" href="https://wa.me/2347065129086">Send on WhatsApp ↗</a>
+    <div class="row2"><a class="btn red" id="goMail" href="mailto:ai2dhey@gmail.com">Send by email ↗</a><button class="btn" type="button" id="copy">Copy details</button></div>
+    <div class="mail">Email: <b>ai2dhey@gmail.com</b> · WhatsApp: <b>0706 512 9086</b></div>
+    <div class="done" id="done">Your WhatsApp or email app should have opened with the brief filled in. Press send there to finish. If nothing opened, tap “Copy details” and paste it to <b>ai2dhey@gmail.com</b> or WhatsApp <b>0706 512 9086</b>.</div>
+    <div class="back"><a href="../">← Back to the portfolio</a></div>
+  </div>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id),form=$('form'),KEY='kz-book';
+const pad=n=>String(n).padStart(2,'0'),t0=performance.now();
+(function tick(){const f=Math.floor((performance.now()-t0)/1000*24),s=Math.floor(f/24);$('clock').textContent=`00:${pad(Math.floor(s/60)%60)}:${pad(s%60)}:${pad(f%24)}`;requestAnimationFrame(tick)})();
+const val=n=>{const e=form.elements[n];return e?(e.value||'').trim():''};
+const svc=()=>form.querySelector('input[name=svc]:checked').value;
+const gear=()=>[...form.querySelectorAll('input[name=gear]:checked')].map(i=>i.value);
+const fmtDate=v=>{if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+function brief(){const L=['🎬 NEW BOOKING · a film by Klizzer','',`Service: ${svc()}`];
+ if(svc()==='Gear rental'){L.push(`Gear: ${gear().join(', ')||'Not picked yet'}`);if(val('days'))L.push(`Rental days: ${val('days')}`)}
+ [['Project',val('title')],['Artist / brand',val('artist')],['Shoot date',fmtDate(val('date'))],['Location',val('loc')],['Budget',val('budget')],['Reference',val('ref')],['Idea',val('idea')]].forEach(([k,v])=>v&&L.push(`${k}: ${v}`));
+ L.push('',`Name: ${val('name')}`,`Phone: ${val('phone')}`);if(val('email'))L.push(`Email: ${val('email')}`);return L.join('\n')}
+function render(){$('sTitle').textContent=val('title')||'Untitled';$('sSvc').textContent=svc();$('sDate').textContent=fmtDate(val('date'));$('sArtist').textContent=val('artist');$('sLoc').textContent=val('loc');$('sName').textContent=val('name');$('sBudget').textContent=val('budget');
+ const isG=svc()==='Gear rental';$('gear').classList.toggle('on',isG);$('sGearW').hidden=!isG;$('sGear').textContent=gear().join(', ')+(val('days')?` · ${val('days')} day${val('days')==='1'?'':'s'}`:'');
+ const idea=val('idea');$('sIdea').textContent=idea.length>140?idea.slice(0,140)+'…':idea;
+ const b=brief();$('goWa').href='https://wa.me/2347065129086?text='+encodeURIComponent(b);
+ $('goMail').href='mailto:ai2dhey@gmail.com?subject='+encodeURIComponent(`Booking: ${svc()}${val('title')?' · '+val('title'):''} (${val('name')||'new client'})`)+'&body='+encodeURIComponent(b);
+ try{const d={};[...form.elements].forEach(e=>{if(!e.name)return;if(e.type==='radio'){if(e.checked)d[e.name]=e.value}else if(e.type==='checkbox'){(d[e.name]=d[e.name]||[]);if(e.checked)d[e.name].push(e.value)}else d[e.name]=e.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;[...form.elements].forEach(e=>{if(!e.name||!(e.name in d))return;if(e.type==='radio')e.checked=e.value===d[e.name];else if(e.type==='checkbox')e.checked=(d[e.name]||[]).includes(e.value);else e.value=d[e.name]})}catch(e){}}
+const today=new Date();$('date').min=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+const q=location.hash.slice(1);
+load();
+if(q==='rental'){const r=form.querySelector('input[value="Gear rental"]');if(r)r.checked=true}
+render();
+form.addEventListener('input',render);form.addEventListener('change',render);form.addEventListener('submit',e=>e.preventDefault());
+function check(){const miss=[];if(!val('name'))miss.push('your name');if(!val('phone'))miss.push('a phone / WhatsApp number');if(!val('date')&&svc()!=='Something else')miss.push('a shoot date');
+ if(miss.length){$('err').textContent='Add '+miss.join(', ')+' so I can confirm.';const first=!val('name')?'name':!val('phone')?'phone':'date';$(first).focus();return false}$('err').textContent='';return true}
+function clap(){const a=$('arm');a.classList.add('up');setTimeout(()=>{a.classList.remove('up');$('slate').animate([{transform:'translateY(0)'},{transform:'translateY(4px)'},{transform:'translateY(0)'}],{duration:180});$('stamp').classList.add('on');$('done').classList.add('on')},260)}
+['goWa','goMail'].forEach(id=>$(id).addEventListener('click',e=>{render();if(!check()){e.preventDefault();return}clap()}));
+$('copy').addEventListener('click',()=>{render();const b=$('copy');const done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy details',2000)};try{navigator.clipboard.writeText(brief()).then(()=>done('Copied ✓'),()=>done('Copy blocked'))}catch(e){done('Copy blocked')}});
+}
+</script>
+</body>
+</html>
