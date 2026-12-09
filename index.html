@@ -500,7 +500,7 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.split:not(#bign):not(#afb),[data-rv]').forEach(el=>rio.observe(el));
 
 /* sound */
-let AC=null,sndOn=false;const bgm=new Audio('sound.mp3');bgm.loop=true;bgm.preload='auto';bgm.volume=0;let fadeT=null;
+let AC=null,sndOn=false;const bgm=new Audio('sound.mp3');bgm.loop=true;bgm.preload='none';bgm.volume=0;let fadeT=null;
 function fadeTo(v,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=v-bgm.volume;if(Math.abs(d)<.03){bgm.volume=v;clearInterval(fadeT);done&&done()}else bgm.volume=Math.min(1,Math.max(0,bgm.volume+Math.sign(d)*.03))},40)}
 function setSound(on){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}
  sndOn=on;if(on){const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{sndOn=false;ui()});fadeTo(.85)}else fadeTo(0,()=>bgm.pause());ui()}
